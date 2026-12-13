@@ -13,17 +13,10 @@ signed main() {
 	
 	int ret = 0;
 	for (auto& str : inputs) {
-		set<char> uniqueSet(str.begin(), str.end());
-
-		if (uniqueSet.size() == 1) {
-			ret++;
-			continue;
-		}
-		
 		int pivot = 1;
 		// cout << str.size() << endl;
 		
-		while (pivot <= str.size()) { 
+		while (pivot < str.size()) { 
 			bool valid = true;
 			map<int, char> hm;
 			for (int i = 0; i < str.size(); i++) {
