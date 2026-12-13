@@ -16,6 +16,7 @@ signed main() {
 		int pivot = 1;
 		// cout << str.size() << endl;
 		
+		// greedily check from a small allowed range of instructions.
 		while (pivot < str.size()) { 
 			bool valid = true;
 			map<int, char> hm;
@@ -23,6 +24,9 @@ signed main() {
 				if (str[i] == '?') continue;
 				
 				// cout << "exist " << hm.count(i % pivot) << endl;
+
+				// mod % is used to wrap the idx around in a constraint range to check if 
+				// the characters can be placed in there without any conflicts
 				if (hm.count(i % pivot) and hm[i % pivot] != str[i]) {
 					valid = false;
 					pivot++;
